@@ -1,8 +1,9 @@
 package com.example.progr3ss.repository
 
 import android.content.Context
-import com.example.progr3ss.model.ScheduleResponse
+import com.example.progr3ss.model.*
 import com.example.progr3ss.network.RetrofitClient
+import com.example.progr3ss.network.bodyOrThrow
 
 class ScheduleRepository(context: Context) {
 
@@ -10,4 +11,46 @@ class ScheduleRepository(context: Context) {
 
     suspend fun getScheduleByDay(day: String): List<ScheduleResponse> =
         api.getScheduleByDay(day)
+
+    suspend fun createRecurringSchedule(
+        habitId: Long,
+        startTime: String,
+        endTime: String?,
+        durationMinutes: Int,
+        repeatPattern: String,
+        repeatDays: Int,
+        notes: String?
+    ): Result<List<ScheduleResponse>> = runCatching {
+        api.createRecurringSchedule(
+            CreateRecurringScheduleRequest(
+                habitId = habitId,
+                startTime = startTime,
+                endTime = endTime,
+                durationMinutes = durationMinutes,
+                repeatPattern = repeatPattern,
+                repeatDays = repeatDays,
+                notes = notes
+            )
+        ).bodyOrThrow("Failed to create schedule")
+    }
+
+    suspend fun createCustomSchedule(
+        habitId: Long,
+        date: String,
+        startTime: String,
+        endTime: String?,
+        durationMinutes: Int,
+        notes: String?
+    ): Result<ScheduleResponse> = runCatching {
+        api.createCustomSchedule(
+            CreateCustomScheduleRequest(
+                habitId = habitId,
+                date = date,
+                startTime = startTime,
+                endTime = endTime,
+                durationMinutes = durationMinutes,
+                notes = notes
+            )
+        ).bodyOrThrow("Failed to create schedule")
+    }
 }

@@ -1,5 +1,8 @@
 package com.example.progr3ss.ui.home
 
+
+import androidx.navigation.fragment.findNavController
+import com.example.progr3ss.R
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -35,6 +38,12 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupUi() {
+        binding.btnAddHabit.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_addHabitFragment)
+        }
+        binding.btnNewSchedule.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_createScheduleFragment)
+        }
         adapter = HomeScheduleAdapter()
         binding.rvSchedules.layoutManager = LinearLayoutManager(requireContext())
         binding.rvSchedules.adapter = adapter

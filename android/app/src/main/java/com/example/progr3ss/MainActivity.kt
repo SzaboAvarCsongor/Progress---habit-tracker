@@ -43,7 +43,8 @@ class MainActivity : AppCompatActivity() {
         // Bottom nav elrejtése login/register képernyőn
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
-                R.id.loginFragment, R.id.registerFragment ->
+                R.id.loginFragment, R.id.registerFragment,
+                R.id.addHabitFragment, R.id.createScheduleFragment ->
                     binding.bottomNav.visibility = View.GONE
                 else -> binding.bottomNav.visibility = View.VISIBLE
             }

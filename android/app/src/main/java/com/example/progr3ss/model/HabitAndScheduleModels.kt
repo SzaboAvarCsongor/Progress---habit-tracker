@@ -52,3 +52,33 @@ data class ParticipantDto(
     val email: String? = null,
     @SerializedName("profile_image") val profileImage: String? = null
 )
+
+data class CreateHabitRequest(
+    val name: String,
+    val description: String? = null,
+    val categoryId: Long,
+    val goal: String
+)
+
+data class CreateRecurringScheduleRequest(
+    val habitId: Long,
+    @SerializedName("start_time") val startTime: String,
+    @SerializedName("end_time") val endTime: String? = null,
+    @SerializedName("duration_minutes") val durationMinutes: Int? = null,
+    val repeatPattern: String,
+    val repeatDays: Int = 30,
+    @SerializedName("is_custom") val isCustom: Boolean = true,
+    val participantIds: List<Long> = emptyList(),
+    val notes: String? = null
+)
+
+data class CreateCustomScheduleRequest(
+    val habitId: Long,
+    val date: String,
+    @SerializedName("start_time") val startTime: String,
+    @SerializedName("end_time") val endTime: String? = null,
+    @SerializedName("duration_minutes") val durationMinutes: Int? = null,
+    @SerializedName("is_custom") val isCustom: Boolean = true,
+    val participantIds: List<Long> = emptyList(),
+    val notes: String? = null
+)

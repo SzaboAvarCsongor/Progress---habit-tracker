@@ -40,6 +40,12 @@
         <action
             android:id="@+id/action_homeFragment_to_profileFragment"
             app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_addHabitFragment"
+            app:destination="@id/addHabitFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_createScheduleFragment"
+            app:destination="@id/createScheduleFragment" />
     </fragment>
 
     <fragment
@@ -50,5 +56,25 @@
         <action
             android:id="@+id/action_profileFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addHabitFragment"
+        android:name="com.example.progr3ss.ui.habit.AddHabitFragment"
+        android:label="Add habit"
+        tools:layout="@layout/fragment_add_habit">
+        <action
+            android:id="@+id/action_addHabitFragment_to_createScheduleFragment"
+            app:destination="@id/createScheduleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/createScheduleFragment"
+        android:name="com.example.progr3ss.ui.habit.CreateScheduleFragment"
+        android:label="New schedule"
+        tools:layout="@layout/fragment_create_schedule">
+        <action
+            android:id="@+id/action_createScheduleFragment_to_addHabitFragment"
+            app:destination="@id/addHabitFragment" />
     </fragment>
 </navigation>

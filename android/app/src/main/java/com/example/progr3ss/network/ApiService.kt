@@ -1,23 +1,21 @@
 package com.example.progr3ss.network
 
-import com.example.progr3ss.model.AuthRequest
-import com.example.progr3ss.model.AuthResponse
-import com.example.progr3ss.model.ScheduleResponse
+import com.example.progr3ss.model.*
 import okhttp3.RequestBody
 import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
-import retrofit2.http.GET
 import retrofit2.http.Query
+
 interface ApiService {
 
     @POST("auth/local/signin")
     suspend fun login(@Body request: AuthRequest): Response<AuthResponse>
 
-    // A Swagger űrlapja fájlfeltöltést is tartalmaz (profileImage), ezért multipart
     @Multipart
     @POST("auth/local/signup")
     suspend fun register(
@@ -28,4 +26,23 @@ interface ApiService {
 
     @GET("schedule/day")
     suspend fun getScheduleByDay(@Query("date") day: String): List<ScheduleResponse>
+
+    @GET("habit/categories")
+    suspend fun getHabitCategories(): Response<List<HabitCategory>>
+
+    @GET("habit")
+    suspend fun getHabits(): Response<List<HabitResponse>>
+
+    @POST("habit")
+    suspend fun createHabit(@Body body: CreateHabitRequest): Response<HabitResponse>
+
+    @POST("schedule/recurring")
+    suspend fun createRecurringSchedule(
+        @Body body: CreateRecurringScheduleRequest
+    ): Response<List<ScheduleResponse>>
+
+    @POST("schedule/custom")
+    suspend fun createCustomSchedule(
+        @Body body: CreateCustomScheduleRequest
+    ): Response<ScheduleResponse>
 }
