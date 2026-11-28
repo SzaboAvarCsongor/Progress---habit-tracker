@@ -18,6 +18,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "MainActivity"
+        const val EXTRA_LOGGED_IN = "logged_in"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,6 +31,13 @@ class MainActivity : AppCompatActivity() {
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
+
+        // Ha az auto-login sikerült, a Home az induló képernyő
+        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_LOGGED_IN, false)) {
+            val graph = navController.navInflater.inflate(R.navigation.nav_graph)
+            graph.setStartDestination(R.id.homeFragment)
+            navController.graph = graph
+        }
 
         // Top-level destinations (nem lesz náluk vissza nyíl)
         appBarConfiguration = AppBarConfiguration(

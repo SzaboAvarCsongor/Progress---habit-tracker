@@ -11,8 +11,9 @@ import com.example.progr3ss.databinding.ItemHomeScheduleBinding
 import com.example.progr3ss.model.ScheduleResponse
 import java.time.format.DateTimeFormatter
 
-class HomeScheduleAdapter :
-    ListAdapter<ScheduleResponse, HomeScheduleAdapter.ViewHolder>(DiffCallback()) {
+class HomeScheduleAdapter(
+    private val onItemClick: (ScheduleResponse) -> Unit = {}
+) : ListAdapter<ScheduleResponse, HomeScheduleAdapter.ViewHolder>(DiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemHomeScheduleBinding.inflate(
@@ -22,7 +23,7 @@ class HomeScheduleAdapter :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(getItem(position))
+        holder.bind(getItem(position), onItemClick)
     }
 
     class ViewHolder(private val binding: ItemHomeScheduleBinding) :
@@ -30,10 +31,9 @@ class HomeScheduleAdapter :
 
         private val timeFormat = DateTimeFormatter.ofPattern("HH:mm")
 
-        fun bind(item: ScheduleResponse) {
+        fun bind(item: ScheduleResponse, onItemClick: (ScheduleResponse) -> Unit) {
             binding.tvTitle.text = item.habit?.name ?: "Unknown Habit"
 
-            // Idő
             val start = item.startTime?.format(timeFormat)
             val end = item.endTime?.format(timeFormat)
             binding.tvTime.text = when {
@@ -42,7 +42,6 @@ class HomeScheduleAdapter :
                 else -> ""
             }
 
-            // Notes
             if (item.notes.isNullOrBlank()) {
                 binding.tvNotes.visibility = View.GONE
             } else {
@@ -50,13 +49,21 @@ class HomeScheduleAdapter :
                 binding.tvNotes.visibility = View.VISIBLE
             }
 
-            // Ikon kategória alapján (egyelőre mind ugyanaz, később cserélhető)
-            binding.ivIcon.setImageResource(iconFor(item.habit?.category?.id))
-        }
+            // Státusz: Planned / Completed / Skipped
+            val status = item.status ?: "Planned"
+            binding.tvStatus.text = status
+            binding.tvStatus.setTextColor(
+                when (status) {
+                    "Completed" -> 0xFF2E7D32.toInt()
+                    "Skipped" -> 0xFFC62828.toInt()
+                    else -> 0xFF1565C0.toInt()
+                }
+            )
+            // A pipa csak a teljesített elemeknél teljes erősségű
+            binding.ivIcon.setImageResource(R.drawable.ic_habit)
+            binding.ivIcon.alpha = if (status == "Completed") 1f else 0.3f
 
-        private fun iconFor(categoryId: Long?): Int = when (categoryId) {
-            // 1L -> R.drawable.ic_gym, 6L -> R.drawable.ic_run, ...
-            else -> R.drawable.ic_habit
+            binding.root.setOnClickListener { onItemClick(item) }
         }
     }
 

@@ -10,10 +10,14 @@ class AuthInterceptor(context: Context) : Interceptor {
     private val sessionManager = SessionManager(context.applicationContext)
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        val requestBuilder = chain.request().newBuilder()
-        sessionManager.fetchAuthToken()?.let {
-            requestBuilder.addHeader("Authorization", "Bearer $it")
+        val original = chain.request()
+        if (original.header("Authorization") != null) {
+            return chain.proceed(original)
         }
-        return chain.proceed(requestBuilder.build())
+        val builder = original.newBuilder()
+        sessionManager.fetchAuthToken()?.let {
+            builder.addHeader("Authorization", "Bearer $it")
+        }
+        return chain.proceed(builder.build())
     }
 }

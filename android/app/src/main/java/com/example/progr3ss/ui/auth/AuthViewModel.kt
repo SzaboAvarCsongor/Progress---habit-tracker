@@ -17,8 +17,8 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     private val _authResult = MutableLiveData<Result<AuthResponse>>()
     val authResult: LiveData<Result<AuthResponse>> = _authResult
 
-    private val _registerResult = MutableLiveData<Result<Unit>>()
-    val registerResult: LiveData<Result<Unit>> = _registerResult
+    private val _registerResult = MutableLiveData<Result<AuthResponse>>()
+    val registerResult: LiveData<Result<AuthResponse>> = _registerResult
 
     private val _loading = MutableLiveData(false)
     val loading: LiveData<Boolean> = _loading
@@ -28,7 +28,7 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
             _loading.value = true
             try {
                 val response = repository.login(email, password)
-                handleLoginResponse(response)
+                _authResult.value = toResult(response, "Auth failed")
             } catch (e: Exception) {
                 _authResult.value = Result.failure(e)
             } finally {
@@ -42,13 +42,7 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
             _loading.value = true
             try {
                 val response = repository.register(username, email, password)
-                if (response.isSuccessful) {
-                    _registerResult.value = Result.success(Unit)
-                } else {
-                    _registerResult.value = Result.failure(
-                        Exception("Registration failed: ${response.code()} ${response.errorBody()?.string().orEmpty()}")
-                    )
-                }
+                _registerResult.value = toResult(response, "Registration failed")
             } catch (e: Exception) {
                 _registerResult.value = Result.failure(e)
             } finally {
@@ -57,12 +51,13 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun handleLoginResponse(response: Response<AuthResponse>) {
+    private fun toResult(response: Response<AuthResponse>, prefix: String): Result<AuthResponse> {
         val body = response.body()
-        if (response.isSuccessful && body != null) {
-            _authResult.value = Result.success(body)
+        return if (response.isSuccessful && body != null) {
+            Result.success(body)
         } else {
-            _authResult.value = Result.failure(Exception("Auth failed: ${response.code()}"))
+            val detail = response.errorBody()?.string().orEmpty()
+            Result.failure(Exception("$prefix: ${response.code()} $detail"))
         }
     }
 }

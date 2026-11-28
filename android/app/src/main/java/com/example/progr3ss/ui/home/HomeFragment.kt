@@ -57,7 +57,7 @@ class HomeFragment : Fragment() {
 
     private fun setupObservers() {
         viewModel.schedules.observe(viewLifecycleOwner) { schedules ->
-            adapter.submitList(schedules.orEmpty())
+            adapter.submitList(schedules.orEmpty().sortedBy { it.startTime })
             binding.tvEmpty.visibility =
                 if (schedules.isNullOrEmpty()) View.VISIBLE else View.GONE
         }
