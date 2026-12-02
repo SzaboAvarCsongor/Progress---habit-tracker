@@ -9,6 +9,7 @@ import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ApiService {
@@ -29,6 +30,9 @@ interface ApiService {
 
     @GET("schedule/day")
     suspend fun getScheduleByDay(@Query("date") day: String): List<ScheduleResponse>
+
+    @GET("schedule/{id}")
+    suspend fun getScheduleById(@Path("id") id: Long): Response<ScheduleResponse>
 
     @GET("habit/categories")
     suspend fun getHabitCategories(): Response<List<HabitCategory>>

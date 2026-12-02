@@ -12,6 +12,10 @@ class ScheduleRepository(context: Context) {
     suspend fun getScheduleByDay(day: String): List<ScheduleResponse> =
         api.getScheduleByDay(day)
 
+    suspend fun getScheduleById(id: Long): Result<ScheduleResponse> = runCatching {
+        api.getScheduleById(id).bodyOrThrow("Failed to load schedule")
+    }
+
     suspend fun createRecurringSchedule(
         habitId: Long,
         startTime: String,

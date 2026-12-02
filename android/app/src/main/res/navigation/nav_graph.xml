@@ -51,6 +51,9 @@
         <action
             android:id="@+id/action_homeFragment_to_createScheduleFragment"
             app:destination="@id/createScheduleFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_scheduleDetailsFragment"
+            app:destination="@id/scheduleDetailsFragment" />
     </fragment>
 
     <fragment
@@ -81,5 +84,15 @@
         <action
             android:id="@+id/action_createScheduleFragment_to_addHabitFragment"
             app:destination="@id/addHabitFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scheduleDetailsFragment"
+        android:name="com.example.progr3ss.ui.details.ScheduleDetailsFragment"
+        android:label="Schedule details"
+        tools:layout="@layout/fragment_schedule_details">
+        <argument
+            android:name="scheduleId"
+            app:argType="long" />
     </fragment>
 </navigation>
