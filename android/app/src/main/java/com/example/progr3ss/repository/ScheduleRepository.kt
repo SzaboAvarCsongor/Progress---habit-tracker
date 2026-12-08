@@ -16,6 +16,24 @@ class ScheduleRepository(context: Context) {
         api.getScheduleById(id).bodyOrThrow("Failed to load schedule")
     }
 
+    suspend fun createProgress(
+        scheduleId: Long,
+        date: String,
+        loggedTime: Double?,
+        notes: String?,
+        isCompleted: Boolean
+    ): Result<ProgressResponseDto> = runCatching {
+        api.createProgress(
+            CreateProgressRequest(
+                scheduleId = scheduleId,
+                date = date,
+                loggedTime = loggedTime,
+                notes = notes,
+                isCompleted = isCompleted
+            )
+        ).bodyOrThrow("Failed to add progress")
+    }
+
     suspend fun createRecurringSchedule(
         habitId: Long,
         startTime: String,

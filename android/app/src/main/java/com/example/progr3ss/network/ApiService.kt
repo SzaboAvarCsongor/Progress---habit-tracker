@@ -52,4 +52,7 @@ interface ApiService {
     suspend fun createCustomSchedule(
         @Body body: CreateCustomScheduleRequest
     ): Response<ScheduleResponse>
+
+    @POST("progress")
+    suspend fun createProgress(@Body body: CreateProgressRequest): Response<ProgressResponseDto>
 }

@@ -82,3 +82,11 @@ data class CreateCustomScheduleRequest(
     val participantIds: List<Long> = emptyList(),
     val notes: String? = null
 )
+
+data class CreateProgressRequest(
+    val scheduleId: Long,
+    val date: String,
+    @SerializedName("logged_time") val loggedTime: Double? = null,
+    val notes: String? = null,
+    @SerializedName("is_completed") val isCompleted: Boolean = false
+)
