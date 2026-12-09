@@ -90,3 +90,12 @@ data class CreateProgressRequest(
     val notes: String? = null,
     @SerializedName("is_completed") val isCompleted: Boolean = false
 )
+
+data class UpdateScheduleRequest(
+    @SerializedName("start_time") val startTime: String? = null,
+    @SerializedName("end_time") val endTime: String? = null,
+    @SerializedName("duration_minutes") val durationMinutes: Int? = null,
+    val status: String? = null,
+    val date: String? = null,
+    val notes: String? = null
+)

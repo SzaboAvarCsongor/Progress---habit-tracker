@@ -9,7 +9,7 @@ import com.example.progr3ss.model.ScheduleResponse
 import com.example.progr3ss.repository.ScheduleRepository
 import com.example.progr3ss.utils.DateTimeUtils
 import kotlinx.coroutines.launch
-
+import com.example.progr3ss.model.UpdateScheduleRequest
 class ScheduleDetailsViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = ScheduleRepository(application)
@@ -59,6 +59,19 @@ class ScheduleDetailsViewModel(application: Application) : AndroidViewModel(appl
         }
     }
 
+    fun updateSchedule(id: Long, body: UpdateScheduleRequest, successMessage: String) {
+        if (_saving.value == true) return
+        _saving.value = true
+        viewModelScope.launch {
+            repository.updateSchedule(id, body)
+                .onSuccess {
+                    _message.value = successMessage
+                    load(id)
+                }
+                .onFailure { _error.value = it.message ?: "Failed to update schedule" }
+            _saving.value = false
+        }
+    }
     fun clearError() {
         _error.value = null
     }

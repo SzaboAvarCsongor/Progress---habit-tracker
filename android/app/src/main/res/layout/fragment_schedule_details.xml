@@ -75,6 +75,12 @@
             android:layout_marginTop="12dp"
             android:text="Add progress" />
 
+        <Button
+            android:id="@+id/btnEditSchedule"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edit schedule" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -87,6 +93,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp" />
+        <Button
+            android:id="@+id/btnEditNotes"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Edit notes" />
 
         <TextView
             android:layout_width="wrap_content"

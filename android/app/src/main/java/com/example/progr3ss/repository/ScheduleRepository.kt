@@ -16,6 +16,11 @@ class ScheduleRepository(context: Context) {
         api.getScheduleById(id).bodyOrThrow("Failed to load schedule")
     }
 
+    suspend fun updateSchedule(id: Long, body: UpdateScheduleRequest): Result<ScheduleResponse> =
+        runCatching {
+            api.updateSchedule(id, body).bodyOrThrow("Failed to update schedule")
+        }
+
     suspend fun createProgress(
         scheduleId: Long,
         date: String,
