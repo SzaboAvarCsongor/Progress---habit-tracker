@@ -20,6 +20,12 @@ class ScheduleRepository(context: Context) {
         runCatching {
             api.updateSchedule(id, body).bodyOrThrow("Failed to update schedule")
         }
+    suspend fun deleteSchedule(id: Long): Result<Unit> = runCatching {
+        val response = api.deleteSchedule(id)
+        if (!response.isSuccessful) {
+            error("Failed to delete schedule (${response.code()})")
+        }
+    }
 
     suspend fun createProgress(
         scheduleId: Long,

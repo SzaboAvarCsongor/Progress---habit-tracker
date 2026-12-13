@@ -24,6 +24,13 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import androidx.core.view.MenuProvider
+import androidx.lifecycle.Lifecycle
+import androidx.navigation.fragment.findNavController
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
+import com.example.progr3ss.R
 
 class ScheduleDetailsFragment : Fragment() {
 
@@ -88,10 +95,39 @@ class ScheduleDetailsFragment : Fragment() {
                 viewModel.clearMessage()
             }
         }
+        // ⋮ menü a Delete lehetőséggel
+        requireActivity().addMenuProvider(object : MenuProvider {
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.menu_schedule_details, menu)
+            }
+
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return if (menuItem.itemId == R.id.action_delete) {
+                    confirmDelete()
+                    true
+                } else false
+            }
+        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+
+        // Sikeres törlés után vissza a Home-ra
+        viewModel.deleted.observe(viewLifecycleOwner) { deleted ->
+            if (deleted) {
+                Toast.makeText(requireContext(), "Schedule deleted", Toast.LENGTH_SHORT).show()
+                findNavController().popBackStack()
+            }
+        }
 
         viewModel.load(scheduleId)
     }
 
+    private fun confirmDelete() {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Delete schedule")
+            .setMessage("Are you sure?")
+            .setPositiveButton("Delete") { _, _ -> viewModel.deleteSchedule(scheduleId) }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
     // ---------- Add progress ----------
 
     private fun showAddProgressDialog() {

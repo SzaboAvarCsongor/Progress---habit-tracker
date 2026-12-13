@@ -29,6 +29,8 @@ class ScheduleDetailsViewModel(application: Application) : AndroidViewModel(appl
     private val _message = MutableLiveData<String?>()
     val message: LiveData<String?> = _message
 
+    private val _deleted = MutableLiveData(false)
+    val deleted: LiveData<Boolean> = _deleted
     fun load(id: Long) {
         _loading.value = true
         viewModelScope.launch {
@@ -69,6 +71,17 @@ class ScheduleDetailsViewModel(application: Application) : AndroidViewModel(appl
                     load(id)
                 }
                 .onFailure { _error.value = it.message ?: "Failed to update schedule" }
+            _saving.value = false
+        }
+    }
+
+    fun deleteSchedule(id: Long) {
+        if (_saving.value == true) return
+        _saving.value = true
+        viewModelScope.launch {
+            repository.deleteSchedule(id)
+                .onSuccess { _deleted.value = true }
+                .onFailure { _error.value = it.message ?: "Failed to delete schedule" }
             _saving.value = false
         }
     }
