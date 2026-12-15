@@ -60,6 +60,11 @@ class CreateScheduleFragment : Fragment() {
             )
         }
 
+        binding.btnCancelSchedule.setOnClickListener {
+            // Mentés nélkül vissza az előző képernyőre
+            findNavController().popBackStack()
+        }
+
         binding.btnGoAddHabit.setOnClickListener {
             findNavController().navigate(R.id.action_createScheduleFragment_to_addHabitFragment)
         }
