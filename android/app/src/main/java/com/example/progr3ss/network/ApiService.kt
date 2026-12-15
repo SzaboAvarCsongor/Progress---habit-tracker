@@ -30,6 +30,15 @@ interface ApiService {
     @POST("auth/local/refresh")
     suspend fun refresh(@Header("Authorization") bearerRefreshToken: String): Response<Tokens>
 
+    @POST("auth/local/logout")
+    suspend fun logout(): Response<Unit>
+
+    @GET("profile")
+    suspend fun getProfile(): Response<Profile>
+
+    @GET("habit/user/{userId}")
+    suspend fun getHabitsByUser(@Path("userId") userId: Long): Response<List<HabitResponse>>
+
     @GET("schedule/day")
     suspend fun getScheduleByDay(@Query("date") day: String): List<ScheduleResponse>
 
