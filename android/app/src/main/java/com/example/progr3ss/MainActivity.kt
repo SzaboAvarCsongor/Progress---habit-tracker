@@ -52,7 +52,8 @@ class MainActivity : AppCompatActivity() {
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
                 R.id.loginFragment, R.id.registerFragment,
-                R.id.addHabitFragment, R.id.createScheduleFragment ->
+                R.id.addHabitFragment, R.id.createScheduleFragment,
+                R.id.editProfileFragment ->
                     binding.bottomNav.visibility = View.GONE
                 else -> binding.bottomNav.visibility = View.VISIBLE
             }

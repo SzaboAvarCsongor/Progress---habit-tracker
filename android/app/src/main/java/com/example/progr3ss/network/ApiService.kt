@@ -1,6 +1,7 @@
 package com.example.progr3ss.network
 
 import com.example.progr3ss.model.*
+import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
@@ -35,6 +36,13 @@ interface ApiService {
 
     @GET("profile")
     suspend fun getProfile(): Response<Profile>
+
+    @PATCH("profile")
+    suspend fun updateProfile(@Body body: UpdateProfileRequest): Response<Profile>
+
+    @Multipart
+    @POST("profile/upload-profile-image")
+    suspend fun uploadProfileImage(@Part profileImage: MultipartBody.Part): Response<Profile>
 
     @GET("habit/user/{userId}")
     suspend fun getHabitsByUser(@Path("userId") userId: Long): Response<List<HabitResponse>>

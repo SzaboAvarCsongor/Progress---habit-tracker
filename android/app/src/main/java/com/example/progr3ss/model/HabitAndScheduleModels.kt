@@ -99,3 +99,7 @@ data class UpdateScheduleRequest(
     val date: String? = null,
     val notes: String? = null
 )
+
+data class UpdateProfileRequest(
+    val username: String? = null
+)

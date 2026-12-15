@@ -44,6 +44,10 @@ class ProfileFragment : Fragment() {
             DividerItemDecoration(requireContext(), LinearLayoutManager.VERTICAL)
         )
 
+        binding.btnEditProfile.setOnClickListener {
+            findNavController().navigate(R.id.action_profileFragment_to_editProfileFragment)
+        }
+
         binding.btnProfileAddHabit.setOnClickListener {
             findNavController().navigate(R.id.action_profileFragment_to_addHabitFragment)
         }
